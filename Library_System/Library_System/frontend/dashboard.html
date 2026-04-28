@@ -1,0 +1,17 @@
+<h2>Dashboard</h2>
+<div id="stats"></div>
+
+<script>
+async function loadStats() {
+    let books = await fetch('http://127.0.0.1:8000/api/books/').then(r=>r.json());
+    let members = await fetch('http://127.0.0.1:8000/api/members/').then(r=>r.json());
+    let transactions = await fetch('http://127.0.0.1:8000/api/transactions/').then(r=>r.json());
+
+    document.getElementById("stats").innerHTML = `
+        Books: ${books.length}<br>
+        Members: ${members.length}<br>
+        Transactions: ${transactions.length}
+    `;
+}
+loadStats();
+</script>
